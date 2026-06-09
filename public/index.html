@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ShibaBox V15.1 Login Fixed - Vincoune</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <div class="login-logo">🔑🐕</div>
+    <h1>Connexion ShibaBox</h1>
+    <p>Chaque joueur a son propre compte. Tu commences à 0 coin, puis tu gagnes des coins avec le daily et les battles.</p>
+
+    <label>Pseudo</label>
+    <input id="loginUsername" placeholder="Exemple : Vincoune"/>
+
+    <label>Mot de passe</label>
+    <input id="loginPassword" type="password" placeholder="Mot de passe"/>
+
+    <div class="login-actions">
+      <button id="loginBtn" type="button">Se connecter</button>
+      <button id="registerBtn" type="button">Créer un compte</button>
+    </div>
+
+    <p id="loginMessage"></p>
+  </div>
+</div>
+
+<header class="topbar">
+  <button class="brand btn-reset" data-scroll="cases"><span class="logo">🔑</span><b>SHIBA<span>BOX</span></b><em>V15.1 LOGIN FIXED</em></button>
+  <nav>
+    <button data-scroll="cases">Ouvrir une box</button>
+    <button data-scroll="collection">Collection</button>
+    <button data-scroll="inventaire">Inventaire</button>
+    <button data-scroll="missions">Missions</button>
+    <button data-scroll="battle">Battle 1v1</button><button data-scroll="leaderboard">Classement</button>
+    <button data-scroll="twitch">Twitch</button>
+  </nav>
+  <div class="profile">
+    <button class="coin-pill" data-action="daily"><span id="coins">500</span> 🪙</button><button class="coin-pill" data-scroll="twitch">🎁 <span id="freeCrates">0</span> caisses</button>
+    <button class="small-btn" id="accountName">Non connecté</button><button class="small-btn" id="logoutBtn">Déconnexion</button>
+  </div>
+</header>
+
+<section class="ticker" id="ticker"></section>
+
+<section class="hero" id="cases">
+  <aside class="left-menu">
+    <button data-scroll="cases">🎁 Ouvrir une box</button>
+    <button data-scroll="collection">📚 Collection</button>
+    <button data-scroll="inventaire">🎒 Inventaire</button>
+    <button data-scroll="missions">🎯 Missions <span class="badge">3</span></button>
+    <button data-action="daily">🎁 Daily reward</button>
+    <button data-scroll="battle">⚔️ Battle 1v1</button><button data-scroll="leaderboard">🏆 Classement</button>
+    <button data-scroll="twitch">🎥 Twitch</button>
+    <button data-action="resetDemo">♻️ Reset démo</button>
+  </aside>
+
+  <main class="case-zone">
+    <h1>SHIBA IA KEYCHAIN CASE</h1>
+    <p>Connexion corrigée + comptes joueurs</p>
+    <div class="roulette-wrap">
+      <div class="marker top"></div><div class="marker bottom"></div>
+      <div class="roulette" id="roulette"></div>
+    </div>
+    <div class="case-buttons">
+      <button id="openBtn">🎁 Ouvrir - 10 coins / caisse gratuite</button>
+      <button data-action="open5">🎁 Ouvrir x5 - 50 coins</button>
+      <button data-action="daily">🎯 Daily +1</button>
+    </div>
+    <div id="result"></div>
+  </main>
+
+  <aside class="chances">
+    <h3>Chances de drop</h3>
+    <button data-filter="LEGENDARY"><b class="legendary">Légendaire</b><span>0.05%</span></button>
+    <button data-filter="EPIC"><b class="epic">Épique</b><span>0.20%</span></button>
+    <button data-filter="RARE"><b class="rare">Rare</b><span>5.00%</span></button>
+    <button data-filter="COMMON"><b class="common">Commun</b><span>20.00%</span></button>
+    <button data-filter="UNCOMMON"><b class="uncommon">Peu commun</b><span>74.75%</span></button>
+    <button data-action="shinyInfo"><b class="shiny">★ Shiny</b><span>0.01%</span></button>
+  </aside>
+</section>
+
+
+<section class="section battle" id="battle">
+  <h2>⚔️ Battle 1v1</h2>
+  <p class="hint">Mise : <b>1 coin</b> · Chance : <b>50/50</b> · Si tu gagnes, tu repars avec <b>2 coins</b>.</p>
+
+  <div class="battle-arena">
+    <div class="fighter player">
+      <h3 id="battlePlayerName">Toi</h3>
+      <div class="avatar">🐕</div>
+      <p>Ta mise : 1 coin</p>
+    </div>
+
+    <div class="versus">
+      <span>VS</span>
+      <button id="battleBtn">Lancer une battle - 1 coin</button>
+      <p id="battleResult">Connecte-toi puis lance un combat.</p>
+    </div>
+
+    <div class="fighter opponent">
+      <h3 id="opponentName">Adversaire</h3>
+      <div class="avatar">🦊</div>
+      <p>Mise adverse : 1 coin</p>
+    </div>
+  </div>
+
+  <div class="battle-history">
+    <h3>Historique des battles</h3>
+    <div id="battleHistory"></div>
+  </div>
+</section>
+
+<section class="section" id="missions">
+  <h2>🎯 Missions</h2>
+  <div class="missions-grid">
+    <button class="mission" id="dailyBtn"><b>Daily Reward</b><span>+1 coin une fois par jour</span></button>
+    <button class="mission" data-mission="m5"><b>Ouvre 5 box</b><span id="m5">Progression: 0/5 · Récompense +30</span></button>
+    <button class="mission" data-mission="m20"><b>Ouvre 20 box</b><span id="m20">Progression: 0/20 · Récompense +100</span></button>
+    <button class="mission" data-mission="rare"><b>Drop un Rare ou mieux</b><span id="mRare">Récompense +50</span></button>
+    <button class="mission" data-mission="shiny"><b>Drop un Shiny</b><span id="mShiny">Jackpot +500</span></button>
+  </div>
+</section>
+
+<section class="section" id="inventaire">
+  <h2>🎒 Inventaire</h2>
+  <p class="hint">Porte-clés gagnés : <b id="inventoryCount">0</b> · Collection découverte : <b id="collectionCount">0 / 60</b></p>
+  <div class="filters">
+    <button data-inv-filter="ALL">Tout</button>
+    <button data-inv-filter="LEGENDARY">Légendaire</button>
+    <button data-inv-filter="EPIC">Épique</button>
+    <button data-inv-filter="RARE">Rare</button>
+    <button data-inv-filter="COMMON">Commun</button>
+    <button data-inv-filter="UNCOMMON">Peu commun</button>
+  </div>
+  <div class="grid" id="inventoryGrid"></div>
+</section>
+
+<section class="section" id="leaderboard">
+  <h2>🏆 Classement</h2>
+  <div class="leaderboard-actions">
+    <button data-board="score">Score</button>
+    <button data-board="daily">Victoires jour</button>
+    <button data-board="weekly">Victoires semaine</button>
+    <button data-board="monthly">Victoires mois</button>
+  </div>
+  <div id="leaderboardBox"></div>
+</section>
+
+<section class="section drops">
+  <h2>Derniers drops globaux</h2>
+  <p class="hint">Affiche les drops récents de tous les joueurs avec pseudo et heure.</p>
+  <div id="lastDrops"></div>
+</section>
+
+<section class="section" id="collection">
+  <h2>📚 Collection complète</h2>
+  <p class="hint">Clique sur chaque porte-clé pour l’agrandir.</p>
+  <div class="grid" id="collectionGrid"></div>
+</section>
+
+<section class="section twitch seutabox-live" id="twitch">
+  <div class="live-head">
+    <div>
+      <h2>🔴 LIVE TWITCH - KAZAELIA</h2>
+      <p class="hint">Regarde le stream pendant que tu ouvres tes ShibaBox.</p>
+    </div>
+    <div class="live-status">
+      <span class="dot"></span> STREAM INTÉGRÉ
+    </div>
+  </div>
+
+  <div class="stream-layout">
+    <div class="stream-player">
+      <div id="twitchPlayer"></div>
+    </div>
+
+    <aside class="stream-side">
+      <h3>🎁 Bonus Live</h3>
+      <button data-action="twitchBonus">+10 coins bonus stream</button>
+      <button data-action="openTwitch">Ouvrir sur Twitch</button>
+      <button data-scroll="cases">Ouvrir une box</button>
+
+      
+      <div class="rewards-panel">
+        <h3>🎁 Récompenses Twitch</h3>
+        <div class="reward-row"><span>Follow</span><button data-action="simulateFollow">+1 caisse</button></div>
+        <div class="reward-row"><span>Sub</span><button data-action="simulateSub">+1 caisse</button></div>
+        <div class="reward-row"><span>Renouvellement sub</span><button data-action="simulateResub">+1 caisse</button></div>
+        <div class="reward-row"><span>Sub offert</span><button data-action="simulateGiftSub">+1 caisse</button></div>
+        <div class="watch-box">
+          <b>⏱ Visionnage stream</b>
+          <div class="progress"><div id="watchProgress"></div></div>
+          <span id="watchText">0 / 60 min</span>
+          <button data-action="simulateWatchMinute">+1 min test</button>
+          <button data-action="simulate60min">+60 min test</button>
+        </div>
+      </div>
+<div class="live-card">
+        <b>Streamer</b>
+        <span>Kazaelia</span>
+      </div>
+      <div class="live-card">
+        <b>Drop du live</b>
+        <span>Shiba Keychain</span>
+      </div>
+      <div class="live-card">
+        <b>Shiny</b>
+        <span>0.01%</span>
+      </div>
+    </aside>
+  </div>
+
+  <details class="chat-box">
+    <summary>💬 Afficher le chat Twitch</summary>
+    <div id="twitchChat"></div>
+  </details>
+</section>
+
+<footer>
+  <button data-scroll="cases">Retour en haut</button>
+  <button data-action="support">Support</button>
+  <button data-action="credits">Crédits</button>
+</footer>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-card">
+    <button class="modal-close" data-action="closeModal">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script src="script.js"></script>
+<script src="login-fix.js"></script>
+</body>
+</html>
